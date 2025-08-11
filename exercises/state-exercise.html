@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function Counter({ count, onHandle }) {
+
+        return (
+          <>
+            <button onClick={onHandle}>Clicked {count} {count === 1 ? 'time' : 'times'}</button>
+          </>
+        )
+      }
+
+      function Reset({ setCount }) {
+        const onHandle = () => setCount(0);
+
+        return (
+          <>
+            <button onClick={onHandle}>Rest</button>
+          </>
+        )
+      }
+
+      function App() {
+        const [count, setCount] = React.useState(0);
+        const onHandle = () => setCount(count + 1);
+
+        return (
+          <>
+            <Counter 
+              count={count}
+              onHandle={onHandle}
+            />
+            <Counter
+              count={count} 
+              onHandle={onHandle}
+            />
+            <Reset 
+              setCount={setCount}
+            />
+          </>
+        )
+      }
+
+
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+      root.render(
+        <>
+          <App />
+        </>
+      );
+    </script>
+  </body>
+</html>

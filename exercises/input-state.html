@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function TextInput() {
+        const [textInput, setTextInput] = React.useState('');
+
+        const updText = (e) => {
+          setTextInput(e.target.value);
+        };
+
+        const onHandle = () => setTextInput('');
+        const onExample = () => setTextInput('Adam');
+
+        return (
+          <>
+            <input 
+              type="text" 
+              placeholder="Type a name here"
+              value={textInput}
+              onChange={updText}
+            />
+            <button onClick={onHandle}>Reset</button>
+            <button onClick={onExample}>Example</button>
+            <p>Hello {textInput}</p>
+          </>
+        )
+      }
+
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+      root.render(<TextInput />);
+    </script>
+  </body>
+</html>

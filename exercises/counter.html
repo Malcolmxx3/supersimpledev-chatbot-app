@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <style>
+
+      body {
+        background-color: rgb(222, 222, 222);
+        margin-block: 0px;
+        font-family: Arial;
+      }
+      
+      .container {
+        display: flex;
+        justify-content: center;
+        height: 100vh;
+        align-items: center;
+      }
+
+      .btn {
+        background-color: rgb(25, 135, 84);
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        margin-right: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function App() {
+        const [count, setCount] = React.useState(0)
+        const button = React.useRef(null);
+
+        React.useEffect(() => {
+          const buttonElem = button.current;
+
+          if (count > 0) {
+            const intervalId = setInterval(() => {
+              buttonElem.click();
+            }, 1000)
+
+            return () => clearInterval(intervalId);
+
+          }
+          
+        }, [count])
+        
+
+        const increaseCount = () => setCount((prev) => prev + 1);
+        const reset = () => setCount(0);
+        return (
+          <div className="container">
+            <button className="btn" onClick={increaseCount}>Click {count} time</button>
+            <button className="btn" onClick={reset}>Reset</button>
+            <button className="btn" onClick={increaseCount} ref={button}>Auto Click</button>
+          </div>
+        )
+      }
+      
+
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+      root.render(<App />);
+    </script>
+  </body>
+</html>
